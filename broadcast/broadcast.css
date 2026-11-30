@@ -218,6 +218,27 @@ body.bc-overlay.preview { background: #3a4048 url('data:image/svg+xml;utf8,<svg 
 .ov-next .f .mt img { width: 28px; height: 28px; }
 .ov-next .vs { text-align: center; font-size: 64px; color: var(--muted); }
 
+.ov-strike .fn { display: grid; grid-template-columns: 1fr 1fr; padding: 0 34px; gap: 20px; }
+.ov-strike .fn div { font-size: 36px; text-transform: uppercase; padding: 8px 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-strike .fn .r { background: var(--red); }
+.ov-strike .fn .b { background: var(--blue); text-align: right; }
+.ov-strike .share { display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 18px; padding: 22px 34px 4px; }
+.ov-strike .pc { font-family: var(--num); font-size: 88px; line-height: .8; font-variant-numeric: tabular-nums; }
+.ov-strike .pc i { font-style: normal; font-size: 44px; margin-left: 2px; }
+.ov-strike .pc.r { color: #ff5a5f; }
+.ov-strike .pc.b { color: #6d9cff; text-align: right; }
+.ov-strike .bar { display: flex; height: 26px; background: #222; overflow: hidden; }
+.ov-strike .bar span { display: block; height: 100%; transition: width .6s ease; }
+.ov-strike .bar .r { background: var(--red); }
+.ov-strike .bar .b { background: var(--blue); }
+.ov-strike .cap { text-align: center; color: var(--muted); font-size: 18px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 34px 10px; }
+.ov-strike table { width: calc(100% - 68px); margin: 6px 34px 26px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ov-strike td { border-top: 1px solid var(--line); padding: 10px 8px; }
+.ov-strike td.k { text-align: center; color: var(--muted); font-size: 19px; letter-spacing: .12em; text-transform: uppercase; width: 34%; }
+.ov-strike td.v { font-size: 34px; width: 33%; }
+.ov-strike td.v small { font-size: 21px; color: #a8a8b4; }
+.ov-strike td.v.b { text-align: right; }
+
 .ov-card { width: 1300px; }
 .ov-card .rows { padding: 4px 34px 28px; columns: 1; }
 .ov-card .row { display: grid; grid-template-columns: 60px 1fr 60px 1fr 250px; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 26px; text-transform: uppercase; }
@@ -227,3 +248,15 @@ body.bc-overlay.preview { background: #3a4048 url('data:image/svg+xml;utf8,<svg 
 .ov-card .row.live { background: rgba(215,20,26,.18); }
 .ov-card .row .win { color: var(--gold); }
 .ov-card.compact .row { padding: 5px 0; font-size: 22px; }
+
+/* laptop display: strike sheet */
+.bc-strike .share { display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; gap: 12px; margin: 4px 0 6px; }
+.bc-strike .pc { font-family: var(--num); font-size: 40px; line-height: .9; }
+.bc-strike .pc.r { color: #ff6b6f; } .bc-strike .pc.b { color: #79a6ff; text-align: right; }
+.bc-strike .bar { display: flex; height: 14px; background: var(--line); overflow: hidden; border-radius: 2px; }
+.bc-strike .bar span { display: block; height: 100%; transition: width .6s ease; }
+.bc-strike .bar .r { background: var(--red); } .bc-strike .bar .b { background: var(--blue); }
+.bc-strike .cap { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+.bc-strike td.k { color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-align: center !important; }
+.bc-strike td.v.b { text-align: right; }
+.bc-strike td small { color: var(--muted); font-size: 14px; }

@@ -47,6 +47,10 @@ fbq('init','920190274160445');fbq('track','PageView');
       <h3>Judges' scorecards</h3>
       <div id="cards"></div>
     </div>
+    <div class="bc-cards bc-strike" id="strikeBox" hidden>
+      <h3>Strike sheet</h3>
+      <div id="strikes"></div>
+    </div>
   </section>
 
   <aside class="bc-side">
@@ -174,6 +178,27 @@ fbq('init','920190274160445');fbq('track','PageView');
         '<div class="bc-empty" style="margin-top:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase">' +
         '<span class="r" style="color:#ff6b6f">' + esc(b.red.name) + '</span> – <span style="color:#79a6ff">' + esc(b.blue.name) + '</span></div>');
     }
+    // strike sheet (from ScoreHUB's Strike Sheet)
+    var st = B.strikes(b);
+    if (st.has) {
+      var R = st.red, L = st.blue;
+      var of = function (l, a, acc) { return l + ' <small>/ ' + a + (acc != null ? ' · ' + acc + '%' : '') + '</small>'; };
+      var rows = [
+        ['Strikes landed', of(R.total_landed, R.total_attempted, R.total_acc), of(L.total_landed, L.total_attempted, L.total_acc)],
+        ['Significant', of(R.sig_landed, R.sig_attempted, R.sig_acc), of(L.sig_landed, L.sig_attempted, L.sig_acc)],
+        ['Head · Body · Leg', R.head_landed + ' · ' + R.body_landed + ' · ' + R.leg_landed, L.head_landed + ' · ' + L.body_landed + ' · ' + L.leg_landed],
+        ['Knockdowns', R.kd, L.kd],
+        ['Takedowns', of(R.td_landed, R.td_attempted), of(L.td_landed, L.td_attempted)]
+      ];
+      setHtml('strikes', '<div class="share"><div class="pc r">' + st.share.red + '%</div><div class="bar"><span class="r" style="width:' + st.share.red +
+        '%"></span><span class="b" style="width:' + st.share.blue + '%"></span></div><div class="pc b">' + st.share.blue + '%</div></div>' +
+        '<div class="cap">Share of strikes landed · ' + st.landed + ' in total</div>' +
+        '<table class="bc-table"><tbody>' + rows.map(function (r) {
+          return '<tr><td class="v r">' + r[1] + '</td><td class="k">' + r[0] + '</td><td class="v b">' + r[2] + '</td></tr>';
+        }).join('') + '</tbody></table>');
+      $('strikeBox').hidden = false;
+    } else $('strikeBox').hidden = true;
+
     renderCard(b);
   }
 
@@ -219,12 +244,13 @@ fbq('init','920190274160445');fbq('track','PageView');
   });
 
   var LINKS = [
-    ['auto', 'Automatic', 'Clock during rounds, fighter intro, scorecards after each round, result, up next'],
+    ['auto', 'Automatic', 'Clock during rounds, fighter intro, scorecards after each round, result, strike result, up next'],
     ['clock', 'Round clock', 'Small bug in the top-left corner'],
     ['lowerthird', 'Fighter intro', 'Lower-third with both fighters'],
     ['scores', 'Scorecards', 'Judges’ scores so far'],
     ['result', 'Result', 'Winner and method'],
     ['upnext', 'Up next', 'The next bout'],
+    ['strikes', 'Strike sheet', 'Strike Sheet stats for the bout, with each corner’s share of strikes landed'],
     ['card', 'Full fight card', 'Every bout with results']
   ];
   $('linksBtn').onclick = function () {

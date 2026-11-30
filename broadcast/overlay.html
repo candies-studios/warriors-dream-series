@@ -15,6 +15,7 @@
 <div class="ov ov-panel ov-score" id="ovScore"></div>
 <div class="ov ov-panel ov-result" id="ovResult"></div>
 <div class="ov ov-panel ov-next" id="ovNext"></div>
+<div class="ov ov-panel ov-strike" id="ovStrike"></div>
 <div class="ov ov-panel ov-card" id="ovCard"></div>
 
 <script src="../js/wds-config.js"></script>
@@ -22,18 +23,19 @@
 <script>
 /*
  * el=auto (default)  clock while a bout is live, fighter intro when round 1 starts,
- *                    scorecards when each round is scored, result when the bout ends, then up next
- * el=clock | lowerthird | scores | result | upnext | card   one graphic, always on
+ *                    scorecards when each round is scored, result when the bout ends,
+ *                    strike result (share of strikes landed) when Strike Sheet stats exist, then up next
+ * el=clock | lowerthird | scores | result | strikes | upnext | card   one graphic, always on
  * event=<slug>       pick the event (otherwise the next upcoming one)
  * preview=1          grey background, for checking in a normal browser
- * Durations (seconds) can be changed: intro=12 scores=15 result=30 next=15
+ * Durations (seconds) can be changed: intro=12 scores=15 result=30 strikes=15 next=15
  */
 (function () {
   var B = window.WDSBroadcast, esc = B.esc;
   var q = new URLSearchParams(location.search);
   var EL = (q.get('el') || 'auto').toLowerCase();
   if (q.get('preview') === '1') document.body.classList.add('preview');
-  var DUR = { intro: +q.get('intro') || 12, scores: +q.get('scores') || 15, result: +q.get('result') || 30, next: +q.get('next') || 15 };
+  var DUR = { intro: +q.get('intro') || 12, scores: +q.get('scores') || 15, result: +q.get('result') || 30, strikes: +q.get('strikes') || 15, next: +q.get('next') || 15 };
   var PH = '../assets/images/fight-night-19/placeholder-fighter.svg';
   var LOGO = '../assets/images/logo.png';
   var $ = function (id) { return document.getElementById(id); };
@@ -143,6 +145,34 @@
     }).join('') + '</div>';
   }
 
+  // Strike Sheet: share of strikes landed + the main counts, red corner left, blue right
+  function strikesHtml(b, final) {
+    var st = B.strikes(b);
+    if (!b || !st.has) return '';
+    var R = st.red, Bl = st.blue;
+    function of(l, a, acc) { return l + '<small> / ' + a + (acc != null ? ' · ' + acc + '%' : '') + '</small>'; }
+    function mmss(x) { return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+    var rows = [
+      ['Strikes landed', of(R.total_landed, R.total_attempted, R.total_acc), of(Bl.total_landed, Bl.total_attempted, Bl.total_acc)],
+      ['Significant strikes', of(R.sig_landed, R.sig_attempted, R.sig_acc), of(Bl.sig_landed, Bl.sig_attempted, Bl.sig_acc)],
+      ['Head · Body · Leg', R.head_landed + ' · ' + R.body_landed + ' · ' + R.leg_landed, Bl.head_landed + ' · ' + Bl.body_landed + ' · ' + Bl.leg_landed],
+      ['Knockdowns', R.kd, Bl.kd],
+      ['Takedowns', of(R.td_landed, R.td_attempted), of(Bl.td_landed, Bl.td_attempted)]
+    ];
+    if (R.ctrl_seconds || Bl.ctrl_seconds) rows.push(['Control time', mmss(R.ctrl_seconds), mmss(Bl.ctrl_seconds)]);
+    var live = b.status === 'LIVE';
+    var title = final || b.status === 'COMPLETED' ? 'Strike result' : 'Strike sheet' + (live && b.current_round ? ' · Round ' + b.current_round : '');
+    return head(title, B.boutLabels(b).weight) +
+      '<div class="fn"><div class="r">' + esc(b.red.name) + '</div><div class="b">' + esc(b.blue.name) + '</div></div>' +
+      '<div class="share"><div class="pc r">' + st.share.red + '<i>%</i></div>' +
+        '<div class="bar"><span class="r" style="width:' + st.share.red + '%"></span><span class="b" style="width:' + st.share.blue + '%"></span></div>' +
+        '<div class="pc b">' + st.share.blue + '<i>%</i></div></div>' +
+      '<div class="cap">Share of strikes landed · ' + st.landed + ' in total</div>' +
+      '<table>' + rows.map(function (r) {
+        return '<tr><td class="v r">' + r[1] + '</td><td class="k">' + r[0] + '</td><td class="v b">' + r[2] + '</td></tr>';
+      }).join('') + '</table>';
+  }
+
   // ------------------------------------------------------------ fixed graphic
   function renderFixed() {
     var b = B.current();
@@ -155,6 +185,10 @@
     if (EL === 'result') {
       var rb = b && b.status === 'COMPLETED' ? b : B.lastResult();
       var r = resultHtml(rb); if (r) put('ovResult', r); show('ovResult', !!r);
+    }
+    if (EL === 'strikes') {
+      var kb = b && B.strikes(b).has ? b : B.lastResult();
+      var k = strikesHtml(kb); if (k) put('ovStrike', k); show('ovStrike', !!k);
     }
     if (EL === 'upnext') {
       var nb = B.next(); var n = nextHtml(nb); if (n) put('ovNext', n); show('ovNext', !!n);
@@ -185,6 +219,7 @@
       if (c.status === 'COMPLETED' && p.status !== 'COMPLETED') {
         if (B.isDecision(x.result_type)) enqueue('scores', x.id, DUR.scores);
         enqueue('result', x.id, DUR.result);
+        enqueue('strikes', x.id, DUR.strikes);   // skipped automatically if no Strike Sheet stats
         enqueue('next', null, DUR.next);
       }
     });
@@ -201,10 +236,11 @@
       var ab = active.id ? byId(active.id) : null;
       if (active.kind === 'scores' && ab) { html = scoresHtml(ab); panel = 'ovScore'; }
       if (active.kind === 'result' && ab) { html = resultHtml(ab); panel = 'ovResult'; }
+      if (active.kind === 'strikes' && ab) { html = strikesHtml(ab, true); panel = 'ovStrike'; }
       if (active.kind === 'next') { html = nextHtml(B.next()); panel = 'ovNext'; }
       if (!html) { active = null; until = 0; }
     }
-    ['ovScore', 'ovResult', 'ovNext'].forEach(function (id) { if (id === panel) put(id, html); show(id, id === panel); });
+    ['ovScore', 'ovResult', 'ovStrike', 'ovNext'].forEach(function (id) { if (id === panel) put(id, html); show(id, id === panel); });
     var b = B.current();
     var lowerOn = t < lowerUntil && lowerBout && !panel;
     if (lowerOn) put('ovLower', lowerHtml(byId(lowerBout)));
@@ -218,7 +254,7 @@
   B.start({ event: q.get('event') });
 
   // Keyboard shortcuts when the overlay window has focus (vMix / OBS "Interact"):
-  // 1 intro · 2 scores · 3 result · 4 up next · 0 clear
+  // 1 intro · 2 scores · 3 result · 4 up next · 5 strike sheet · 0 clear
   document.addEventListener('keydown', function (e) {
     if (EL !== 'auto') return;
     var b = B.current();
@@ -226,6 +262,7 @@
     if (e.key === '1' && b) { lowerUntil = Date.now() + DUR.intro * 1000; lowerBout = b.id; }
     if (e.key === '2' && b) { queue = []; active = { kind: 'scores', id: (B.scorecard(b).judges.length ? b : B.lastResult() || b).id, secs: DUR.scores }; until = Date.now() + DUR.scores * 1000; }
     if (e.key === '3') { var r = b && b.status === 'COMPLETED' ? b : B.lastResult(); if (r) { queue = []; active = { kind: 'result', id: r.id, secs: DUR.result }; until = Date.now() + DUR.result * 1000; } }
+    if (e.key === '5') { var kb = b && B.strikes(b).has ? b : B.lastResult(); if (kb) { queue = []; active = { kind: 'strikes', id: kb.id, secs: DUR.strikes }; until = Date.now() + DUR.strikes * 1000; } }
     if (e.key === '4') { queue = []; active = { kind: 'next', id: null, secs: DUR.next }; until = Date.now() + DUR.next * 1000; }
   });
 })();

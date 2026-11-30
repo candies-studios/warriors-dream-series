@@ -2,7 +2,8 @@
  * WDS Broadcast — live ScoreHUB data for the broadcaster's laptop.
  *
  * Read-only. Uses the website's public connection (js/wds-config.js) and the
- * views published for broadcast (broadcast_bouts, broadcast_round_scores),
+ * views published for broadcast (broadcast_bouts, broadcast_round_scores,
+ * broadcast_bout_stats for the Strike Sheet),
  * plus the public fight card and fighter profiles. Polls every 1.5 seconds,
  * so it works on venue Wi-Fi that blocks live websockets.
  */
@@ -80,7 +81,7 @@
 
   // ------------------------------------------------------------------ store
   var S = {
-    events: [], event: null, card: [], fighters: {}, live: {}, scores: {},
+    events: [], event: null, card: [], fighters: {}, live: {}, scores: {}, stats: {}, statsOff: false,
     clockOffset: 0, lastOk: 0, error: '', pinned: null, listeners: []
   };
 
@@ -127,10 +128,16 @@
       var res = lastResult();
       if (res && ids.indexOf(res.id) < 0) ids.push(res.id);
       if (!ids.length) return;
-      return rest('broadcast_round_scores?bout_id=in.(' + ids.join(',') + ')&order=round_number,seat').then(function (sc) {
+      var scores = rest('broadcast_round_scores?bout_id=in.(' + ids.join(',') + ')&order=round_number,seat').then(function (sc) {
         ids.forEach(function (id) { S.scores[id] = []; });
         sc.forEach(function (x) { (S.scores[x.bout_id] = S.scores[x.bout_id] || []).push(x); });
       });
+      // Strike Sheet counts. If the strike view isn't set up yet, everything else keeps working.
+      var stats = S.statsOff ? null : rest('broadcast_bout_stats?bout_id=in.(' + ids.join(',') + ')').then(function (st) {
+        ids.forEach(function (id) { S.stats[id] = []; });
+        st.forEach(function (x) { (S.stats[x.bout_id] = S.stats[x.bout_id] || []).push(x); });
+      }, function (e) { if (/HTTP 40[04]/.test(e.message)) S.statsOff = true; });
+      return Promise.all([scores, stats]);
     });
   }
 
@@ -153,10 +160,35 @@
       result_status: l.result_status || null,
       blue: Object.assign({ id: b.blue_fighter_id, name: b.blue_name, photo: photoUrl(b.blue_photo_url) }, S.fighters[b.blue_fighter_id] || {}),
       red: Object.assign({ id: b.red_fighter_id, name: b.red_name || 'TBA', photo: photoUrl(b.red_photo_url) }, S.fighters[b.red_fighter_id] || {}),
-      scores: S.scores[b.id] || []
+      scores: S.scores[b.id] || [],
+      stats: S.stats[b.id] || []
     });
   }
   function all() { return S.card.map(bout); }
+
+  // Strike Sheet totals per corner (optionally one round), plus each corner's
+  // share of all strikes landed in the bout (the two shares add up to 100%).
+  var STAT_KEYS = ['kd', 'sig_landed', 'sig_attempted', 'total_landed', 'total_attempted',
+                   'head_landed', 'body_landed', 'leg_landed', 'td_landed', 'td_attempted', 'sub_att', 'ctrl_seconds'];
+  function strikes(b, round) {
+    var t = { RED: {}, BLUE: {} };
+    STAT_KEYS.forEach(function (k) { t.RED[k] = 0; t.BLUE[k] = 0; });
+    (b && b.stats || []).forEach(function (r) {
+      if (round && r.round_number !== round) return;
+      var c = t[r.corner]; if (!c) return;
+      STAT_KEYS.forEach(function (k) { c[k] += r[k] || 0; });
+    });
+    function acc(l, a) { return a > 0 ? Math.round(100 * l / a) : null; }
+    ['RED', 'BLUE'].forEach(function (k) {
+      t[k].sig_acc = acc(t[k].sig_landed, t[k].sig_attempted);
+      t[k].total_acc = acc(t[k].total_landed, t[k].total_attempted);
+    });
+    var r = t.RED.total_landed, bl = t.BLUE.total_landed, sum = r + bl;
+    var redShare = sum ? Math.round(100 * r / sum) : 50;
+    return { red: t.RED, blue: t.BLUE, landed: sum,
+             has: !!(b && b.stats && b.stats.length) && (sum + t.RED.total_attempted + t.BLUE.total_attempted + t.RED.td_attempted + t.BLUE.td_attempted) > 0,
+             share: { red: redShare, blue: sum ? 100 - redShare : 50 } };
+  }
 
   function current() {
     var list = all();
@@ -270,7 +302,7 @@
   window.WDSBroadcast = {
     S: S, start: start, setEvent: setEvent, on: function (fn) { S.listeners.push(fn); },
     all: all, current: current, next: next, lastResult: lastResult, clock: clock, scorecard: scorecard,
-    roundsScored: roundsScored, winnerSide: winnerSide, resultLine: resultLine, boutLabels: boutLabels,
+    roundsScored: roundsScored, strikes: strikes, winnerSide: winnerSide, resultLine: resultLine, boutLabels: boutLabels,
     methodLabel: methodLabel, isDecision: isDecision, flagUrl: flagUrl, esc: esc, mmss: mmss, fmtDate: fmtDate,
     pin: function (id) { S.pinned = id || null; emit(); }
   };
