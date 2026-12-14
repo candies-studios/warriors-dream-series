@@ -267,7 +267,7 @@
 
   function upcomingEvents(events) {
     var rank = { live: 0, scheduled: 1, announced: 2 };
-    return events.filter(function (e) { return e.status in rank; }).sort(function (a, b) {
+    return events.filter(function (e) { return e.status in rank && !W.isPast(e); }).sort(function (a, b) {
       if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
       var ta = a.starts_at ? Date.parse(a.starts_at) : Infinity, tb = b.starts_at ? Date.parse(b.starts_at) : Infinity;
       return ta - tb;
@@ -322,18 +322,42 @@
     var template = listEl.__wdsTemplate || (listEl.__wdsTemplate = listEl.querySelector('.wds-ue-event'));
     if (!template || !list.length) return;
     var frag = document.createDocumentFragment();
-    list.forEach(function (ev) { frag.appendChild(fillUeEvent(template.cloneNode(true), ev, counts)); });
+    list.forEach(function (ev) { var a = fillUeEvent(template.cloneNode(true), ev, counts); a.hidden = false; frag.appendChild(a); });
     listEl.innerHTML = '';
     listEl.appendChild(frag);
+    var intro = document.querySelector('.wds-ue-intro'); if (intro) intro.hidden = false;
+  }
+
+  // No upcoming event: a single "Coming Soon" box (the event layout stays hidden in the
+  // page so it can be used again as soon as the next event is announced).
+  function renderUeSoon(listEl) {
+    var template = listEl.__wdsTemplate || (listEl.__wdsTemplate = listEl.querySelector('.wds-ue-event'));
+    listEl.innerHTML = '';
+    if (template) { var t = template.cloneNode(true); t.hidden = true; listEl.appendChild(t); }
+    var soon = document.createElement('div');
+    soon.className = 'wds-ue-soon';
+    soon.innerHTML = '<p>Coming Soon</p>';
+    listEl.appendChild(soon);
+    var intro = document.querySelector('.wds-ue-intro'); if (intro) intro.hidden = true;
   }
 
   // Events page: one <section class="event-upcoming eu-live"> band per upcoming event
   function renderEuBands(list, counts) {
     var bands = Array.prototype.slice.call(document.querySelectorAll('.event-upcoming.eu-live'));
-    if (!bands.length || !list.length) return;
-    var holder = window.__wdsEuTemplate || (window.__wdsEuTemplate = bands[0].cloneNode(true));
+    if (!bands.length) return;
+    var tpl = document.getElementById('eu-band-template');
+    var holder = window.__wdsEuTemplate || (window.__wdsEuTemplate =
+      (tpl && tpl.content && tpl.content.firstElementChild ? tpl.content.firstElementChild : bands[0]).cloneNode(true));
     var anchor = bands[0];
     var frag = document.createDocumentFragment();
+    if (!list.length) {
+      // No upcoming event: "Upcoming" | "Coming Soon"
+      var soon = document.createElement('section');
+      soon.className = 'event-upcoming eu-live eu-soon';
+      soon.innerHTML = '<div class="eu-panel eu-left"><h2>Upcoming</h2></div>' +
+        '<div class="eu-panel eu-right"><p class="eu-soon-text">Coming Soon</p></div>';
+      frag.appendChild(soon);
+    }
     list.forEach(function (ev) {
       var band = holder.cloneNode(true);
       band.className = 'event-upcoming eu-live';
@@ -355,7 +379,8 @@
     var ueList = document.querySelector('.wds-ue-list');
     if (ueList) {
       var coming = upcomingEvents(events);
-      renderUeList(ueList, coming.length ? coming : [latest(events)].filter(Boolean), counts);
+      if (coming.length) renderUeList(ueList, coming, counts);
+      else renderUeSoon(ueList);
     }
     var upcoming = document.querySelector('.upcoming-section .upcoming-card');
     var ev = W.featured(events);
@@ -372,8 +397,7 @@
   function eventsPage(events, counts) {
     var ev = W.featured(events);
     if (document.querySelector('.event-upcoming.eu-live')) {
-      var coming = upcomingEvents(events);
-      renderEuBands(coming.length ? coming : [latest(events)].filter(Boolean), counts);
+      renderEuBands(upcomingEvents(events), counts);
     } else {
       // Original single "Upcoming" panel layout.
       var block = document.querySelector('.event-upcoming');

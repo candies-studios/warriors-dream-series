@@ -292,7 +292,8 @@ body .events-hero {
   </div>
 </section>
 
-<!--PRE:events-bands--><section class="event-upcoming eu-live" data-wds-event="wds-fight-night-19">
+<!-- Layout of an upcoming-event band, used by the site script when an event is announced -->
+<template id="eu-band-template"><section class="event-upcoming eu-live">
   <div class="eu-panel eu-left">
     <h2>Upcoming</h2>
   </div>
@@ -313,6 +314,14 @@ body .events-hero {
       </div>
     </div>
     <a class="eu-cta" href="../pages/wds-fight-night-19.html">View Fight Card</a>
+  </div>
+</section></template>
+<!--PRE:events-bands--><section class="event-upcoming eu-live eu-soon">
+  <div class="eu-panel eu-left">
+    <h2>Upcoming</h2>
+  </div>
+  <div class="eu-panel eu-right">
+    <p class="eu-soon-text">Coming Soon</p>
   </div>
 </section><!--/PRE:events-bands-->
 <!--PRE:events-grid--><section class="season-section" style="background-image: url('../assets/images/footer-fight.jpg');">

@@ -133,9 +133,20 @@
     return rest('public_rankings?select=*&order=division_key,division_rank');
   }
 
-  // The headline event: live > next scheduled > announced (undated last).
+  // Today's date in the site's time zone (YYYY-MM-DD).
+  function today() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  }
+  // An event whose last day is before today is over, whatever its status still says.
+  function isPast(ev) {
+    var last = ev && (ev.end_date || ev.event_date);
+    return !!last && last < today();
+  }
+
+  // The headline event: live > next scheduled > announced (undated last). Past dates never count.
   function featured(list) {
-    var open = list.filter(function (e) { return ['live', 'scheduled', 'announced'].indexOf(e.status) >= 0; });
+    var open = list.filter(function (e) { return ['live', 'scheduled', 'announced'].indexOf(e.status) >= 0 && !isPast(e); });
     var rank = { live: 0, scheduled: 1, announced: 2 };
     open.sort(function (a, b) {
       if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
@@ -186,6 +197,7 @@
     signed: signed,
     num: num,
     featured: featured,
+    isPast: isPast,
     subscribe: subscribe,
     formatDate: formatDate,
     formatTime: formatTime,
