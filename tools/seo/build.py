@@ -117,7 +117,7 @@ class Data:
         self.static_fighters = sorted(people, key=lambda f: f['name'].lower())
 
     def bouts_of_event(self, ev):
-        return sorted((b for b in self.card if b['event_id'] == ev['id']), key=lambda b: b['bout_number'])
+        return sorted((b for b in self.card if b['event_id'] == ev['id']), key=lambda b: b['bout_number'], reverse=True)
 
     def fights_of(self, f):
         rows = []

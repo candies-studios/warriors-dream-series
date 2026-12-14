@@ -96,7 +96,7 @@
       .then(function (r) { return r[0] || null; });
   }
   function card(eventId) {
-    return rest('public_bout_card?event_id=eq.' + encodeURIComponent(eventId) + '&order=bout_number');
+    return rest('public_bout_card?event_id=eq.' + encodeURIComponent(eventId) + '&order=bout_number.desc');
   }
   function cardCounts() {
     return rest('public_bout_card?select=event_id').then(function (rows) {
