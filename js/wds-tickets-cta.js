@@ -22,8 +22,9 @@
   // Events with BOOK NOW. Remove an entry to hide its buttons.
   // booking_url: the ticket payment page; BOOK NOW opens it in a new tab.
   // (Leave booking_url empty to send BOOK NOW to the site's tickets page instead.)
-  var onsale = [{ slug: 'wds-fight-night-19', title: 'WDS Fight Night 19', page_url: 'pages/wds-fight-night-19.html',
-                  booking_url: 'https://rzp.io/rzp/f1YaAiX' }];
+  // (Fight Night 19 is over, so no event has BOOK NOW at the moment. Example entry:
+  //  { slug: 'wds-fight-night-20', title: 'WDS Fight Night 20', page_url: 'pages/wds-fight-night-20.html', booking_url: 'https://…' })
+  var onsale = [];
 
   // Per-event images (paths from the site root). `title` must match the event title.
   var images = [{

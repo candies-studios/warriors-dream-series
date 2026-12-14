@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WDS Fight Night 19 Tickets · 12 Dec · Vashi, Navi Mumbai</title>
-<meta name="description" content="15 fights, live in the cage. WDS Fight Night 19 — Saturday 12 December 2026, 5 PM, CIDCO Exhibition Ground, Vashi, Navi Mumbai. Book your tickets now.">
+<title>WDS Fight Night 19 · 12 Dec · Vashi, Navi Mumbai</title>
+<meta name="description" content="15 fights, live in the cage. WDS Fight Night 19 — Saturday 12 December 2026, 5 PM, CIDCO Exhibition Ground, Vashi, Navi Mumbai.">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WDS Fight Night 19 · 12 Dec · Vashi, Navi Mumbai">
-<meta property="og:description" content="15 fights, live in the cage. Book your tickets now.">
+<meta property="og:description" content="15 fights, live in the cage.">
 <meta property="og:url" content="https://wdsmma.com/pages/fn19-tickets.html">
 <meta property="og:image" content="https://wdsmma.com/assets/images/og/wds-fight-night-19-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -199,7 +199,6 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
 <header class="top">
   <div class="wrap">
     <a class="logo" href="https://wdsmma.com/" aria-label="Warriors Dream Series home"><img src="../assets/images/logo.png" alt="Warriors Dream Series" width="480" height="190"></a>
-    <a class="btn sm js-book" href="https://rzp.io/rzp/f1YaAiX" target="_blank" rel="noopener" data-place="header"><svg><use href="#i-ticket"/></svg>Book Now</a>
   </div>
 </header>
 
@@ -214,10 +213,6 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
       <li><svg><use href="#i-clock"/></svg>5:00 PM onwards</li>
       <li><svg><use href="#i-pin"/></svg>CIDCO Exhibition Ground, Vashi</li>
     </ul>
-    <div class="cta-row">
-      <a class="btn js-book" href="https://rzp.io/rzp/f1YaAiX" target="_blank" rel="noopener" data-place="hero"><svg><use href="#i-ticket"/></svg>Book your tickets</a>
-      <span class="cta-note">Secure online payment · Entry 18–45 years</span>
-    </div>
     <div class="count" id="count" aria-label="Time until fight night">
       <div><b data-d>--</b><span>Days</span></div>
       <div><b data-h>--</b><span>Hours</span></div>
@@ -317,7 +312,6 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
       <h2>Questions</h2>
     </div>
     <div class="faq">
-      <details><summary>How do I buy tickets?</summary><p>Tap <b>Book your tickets</b>, choose your ticket and pay securely online. You'll get your confirmation straight away.</p></details>
       <details><summary>When should I arrive?</summary><p>The event starts at 5:00 PM. Come a little early to find parking and your seat before the first fight.</p></details>
       <details><summary>Is there an age limit?</summary><p>Yes. Entry is open to ages 18 to 45.</p></details>
       <details><summary>Is there parking? What's the nearest station?</summary><p>Parking is available at the venue, and the nearest railway station is Vashi.</p></details>
@@ -330,9 +324,8 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
 <section class="final">
   <div class="wrap">
     <div class="eyebrow">12 December · Vashi, Navi Mumbai</div>
-    <h2>Don't watch it later.<br>Be there.</h2>
-    <p>15 fights. One night. Get your seat for WDS Fight Night 19.</p>
-    <a class="btn js-book" href="https://rzp.io/rzp/f1YaAiX" target="_blank" rel="noopener" data-place="footer"><svg><use href="#i-ticket"/></svg>Book your tickets</a>
+    <h2>WDS Fight Night 19</h2>
+    <p>15 fights. One night in Navi Mumbai. Thank you to every fighter and fan.</p>
   </div>
 </section>
 </main>
@@ -344,10 +337,6 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
   </div>
 </footer>
 
-<div class="sticky" id="sticky">
-  <div class="t">WDS Fight Night 19<small>Sat 12 Dec · 5 PM · Vashi</small></div>
-  <a class="btn js-book" href="https://rzp.io/rzp/f1YaAiX" target="_blank" rel="noopener" data-place="sticky">Book Now</a>
-</div>
 
 <script>
 (function () {
@@ -384,7 +373,7 @@ fbq('track','ViewContent',{content_name:'WDS Fight Night 19',content_category:'E
   function pad(n) { return String(n).padStart(2, '0'); }
   function tick() {
     var d = target - Date.now();
-    if (d <= 0) { c.innerHTML = '<div style="padding:10px 18px"><b style="font-size:34px">Fight night is live</b></div>'; return; }
+    if (d <= 0) { c.remove(); return; }
     c.querySelector('[data-d]').textContent = pad(Math.floor(d / 864e5));
     c.querySelector('[data-h]').textContent = pad(Math.floor(d % 864e5 / 36e5));
     c.querySelector('[data-m]').textContent = pad(Math.floor(d % 36e5 / 6e4));

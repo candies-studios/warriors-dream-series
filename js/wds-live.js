@@ -69,7 +69,9 @@
   function fillCard(card, ev, counts) {
     var img = card.querySelector('.ev-poster img');
     if (img) { img.src = asset(ev.poster_url); img.alt = ev.title; }
-    setText(card.querySelector('.ev-status'), W.statusLabel(ev.status));
+    // An event still marked live after its date shows as ended.
+    var status = ev.status === 'live' && W.isPast(ev) ? 'completed' : ev.status;
+    setText(card.querySelector('.ev-status'), W.statusLabel(status));
     setText(card.querySelector('.ev-tag'), W.seriesLabel(ev.series, ev));
     setText(card.querySelector('.ev-title'), ev.title);
     setText(card.querySelector('.ev-venue span'), W.formatVenue(ev) || 'To Be Announced');
@@ -81,7 +83,7 @@
       btn.href = internal ? eventUrl(ev) : ev.results_url;
       if (internal) { btn.removeAttribute('target'); btn.removeAttribute('rel'); }
       else { btn.target = '_blank'; btn.rel = 'noopener'; }
-      setLeadText(btn, ev.status === 'completed' ? 'View Results' : ev.status === 'live' ? 'Live Fight Card' : 'Fight Card');
+      setLeadText(btn, status === 'completed' ? 'View Results' : status === 'live' ? 'Live Fight Card' : 'Fight Card');
     }
     card.setAttribute('data-wds-event', ev.slug);
     return card;
@@ -414,7 +416,7 @@
       var pastOnly = !!gridTitle && /past/i.test(gridTitle.textContent);
       var season = events.filter(function (e) {
         if (e === ev || e.status === 'cancelled') return false;
-        if (pastOnly) return e.status === 'completed';
+        if (pastOnly) return e.status === 'completed' || (W.isPast(e) && e.status !== 'draft');
         var y = e.event_date ? +e.event_date.slice(0, 4) : year;
         return y === year || e.status !== 'completed';
       });
