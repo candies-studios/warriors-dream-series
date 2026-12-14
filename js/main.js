@@ -14,6 +14,25 @@
   fbq('track', 'PageView');
 })();
 
+// Google Analytics 4 (Measurement ID G-ZWGZHLVZ7D). Also loaded from this file, so it
+// runs on every public page and records page views, scrolls and outbound clicks.
+(function () {
+  if (window.gtag) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZWGZHLVZ7D';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-ZWGZHLVZ7D');
+  // Ticket buttons (when an event is on sale): counted as "begin_checkout".
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="rzp.io"], .wds-buy-tickets');
+    if (a) gtag('event', 'begin_checkout', { item_name: a.getAttribute('data-event') || document.title });
+  });
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile nav toggle
   const toggle = document.querySelector('.nav-toggle');
