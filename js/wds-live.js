@@ -237,10 +237,10 @@
     points = points || {};
     var res = W.describeResult(b);
     var state = b.status === 'LIVE' ? 'Live'
-      : b.result_status === 'final' ? 'Final'
+      : b.result_status === 'final' ? ''
       : b.result_status === 'pending' ? 'Result pending'
       : b.status === 'CANCELLED' ? 'Cancelled' : (eventStatus === 'completed' ? 'Result pending' : 'Scheduled');
-    var tags = ['Bout ' + b.bout_number, b.weight_class || b.bout_name, (b.bout_type === 'AMATEUR' ? 'Amateur ' : 'Pro ') + (b.discipline || 'MMA')]
+    var tags = ['Bout ' + b.bout_number, b.weight_class || b.bout_name]
       .filter(Boolean).join(' · ');
     // Fighter photos: shown when at least one fighter in the bout has one.
     var withPhotos = !!(b.blue_photo_url || b.red_photo_url);
@@ -260,7 +260,7 @@
         (res ? pointsBlock(points[b.id + ':' + id], HIDE_SCORE_EVENTS.indexOf(b.event_id) !== -1) : '') + '</div>';
     }
     return '<article class="wds-bout' + (b.status === 'LIVE' ? ' is-live' : '') + (res ? ' is-final' : '') + '">' +
-      '<div class="wds-bout-head"><span class="ev-tag">' + esc(tags) + '</span><span class="wds-bout-state">' + esc(state) + '</span></div>' +
+      '<div class="wds-bout-head"><span class="ev-tag">' + esc(tags) + '</span>' + (state ? '<span class="wds-bout-state">' + esc(state) + '</span>' : '') + '</div>' +
       '<div class="wds-bout-body">' + corner('blue', b.blue_name, b.blue_nickname, b.blue_fighter_id) +
       '<div class="wds-vs">VS</div>' + corner('red', b.red_name, b.red_nickname, b.red_fighter_id) + '</div>' +
       (res ? '<p class="wds-result">' + esc(res.winner ? res.winner + ' wins' : 'No winner') + ' <span>· ' + esc(res.method) + '</span></p>' : '') +
