@@ -2142,3 +2142,25 @@ body.community-open { overflow: hidden; }
 .ev-recap-link { display: block; padding: 16px 18px; border: 1px solid var(--border); background: var(--card); color: #fff; text-decoration: none; font-weight: 600; transition: border-color .2s; }
 .ev-recap-link span { display: block; margin-bottom: 4px; color: var(--red); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; }
 .ev-recap-link:hover { border-color: var(--red); }
+
+/* ================= Mobile polish (all pages) ================= */
+#rankingsGrid:empty { min-height: 70vh; }   /* keep space while rankings load: no jump */
+@media (max-width: 860px) {
+  .nav-toggle { min-width: 44px; min-height: 44px; line-height: 1; }
+}
+@media (max-width: 768px) {
+  img, video, iframe { max-width: 100%; }
+  /* text never runs off the screen */
+  h1, h2, h3, p, li, a, td { overflow-wrap: break-word; }
+  .contact-mail { max-width: 100%; }
+  .contact-mail span { min-width: 0; overflow-wrap: anywhere; }
+  /* 16px inputs stop iPhones zooming in when a field is tapped */
+  input, select, textarea, .contact-form input, .contact-form textarea { font-size: 16px; }
+  /* easier-to-tap footer links */
+  .footer-nav a { display: inline-block; padding: 8px 6px; }
+  /* About page: no big word gaps from justified text on phones */
+  html .page-about .band-inner p { text-align: left; font-size: 17px; line-height: 28px; }
+  /* Rankings: small labels readable */
+  body .pf-card-division, body .pf-card-weight, body .pf-card-record { font-size: 11px; }
+  body .pf-badge { font-size: 10.5px; }
+}

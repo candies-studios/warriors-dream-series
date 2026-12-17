@@ -41,7 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.innerHTML = isOpen ? '&#10005;' : '&#9776;';
     });
+    // close the phone menu after a link is tapped
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '&#9776;';
+    }));
   }
 
   // Mark active nav link

@@ -265,3 +265,34 @@
 @media (max-width: 768px) {
   .fn19-result { padding: 9px 8px; font-size: 9px; letter-spacing: .8px; gap: 3px 10px; }
 }
+
+/* ---- Phones: readable sizes + results summary as cards ---- */
+@media (max-width: 768px) {
+  .fn19-kicker { font-size: 10px; }
+  .fn19-heading p { font-size: 10px; letter-spacing: 1px; }
+  .fn19-heading p.fn19-when { font-size: 12px; }
+  .fn19-event-label, .fn19-fight.main-event .fn19-event-label, .fn19-fight.co-main .fn19-event-label,
+  .fn19-bout-label, .fn19-fight.main-event .fn19-bout-label, .fn19-fight.co-main .fn19-bout-label { font-size: 10.5px; }
+  .fn19-strip { font-size: 10px; letter-spacing: .4px; }
+  .fn19-weight b { font-size: 12px; }
+  .fn19-weight span { font-size: 9px; }
+  .fn19-stat .lab { font-size: 9.5px; }
+  .fn19-stat .l, .fn19-stat .r { font-size: 12px; }
+  .fn19-result { font-size: 10.5px; letter-spacing: .6px; padding: 10px 8px; }
+}
+@media (max-width: 640px) {
+  .fn19-table-wrap { overflow: visible; border: 0; }
+  .fn19-table { min-width: 0; font-size: 14px; }
+  .fn19-table thead { display: none; }
+  .fn19-table, .fn19-table tbody, .fn19-table tr, .fn19-table td { display: block; width: 100%; }
+  .fn19-table tr { margin-bottom: 12px; border: 1px solid var(--fn-line); background: #0b0b0b; }
+  .fn19-table tbody tr:nth-child(odd) td { background: transparent; }
+  .fn19-table td { padding: 9px 12px; border-top: 1px solid var(--fn-line); }
+  .fn19-table td:first-child { border-top: 0; }
+  .fn19-table td::before { display: block; margin-bottom: 3px; color: #8a8a8a; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+  .fn19-table td:nth-child(1)::before { content: "Bout"; }
+  .fn19-table td:nth-child(2)::before { content: "Weight"; }
+  .fn19-table td:nth-child(3)::before { content: "Fighter"; }
+  .fn19-table td:nth-child(4)::before { content: "Opponent"; }
+  .fn19-table td:nth-child(5)::before { content: "Result"; }
+}
