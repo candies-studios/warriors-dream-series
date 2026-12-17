@@ -253,12 +253,6 @@
 .fn19-img { position: relative; }
 .fn19-img.is-loser img { filter: grayscale(1) brightness(.55); }
 .fn19-fight:hover .fn19-img.is-loser img { filter: grayscale(1) brightness(.65); }
-.fn19-img.is-winner::after {
-  content: "WIN"; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-  padding: 5px 12px; border-radius: 999px; background: #1f9d4c; color: #fff;
-  font-family: var(--fn-body); font-size: 11px; font-weight: 900; letter-spacing: 2px; line-height: 1;
-  box-shadow: 0 6px 16px rgba(0,0,0,.45);
-}
 .fn19-names .fn19-name.is-loser { color: #8d8d8d; }
 .fn19-result {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
@@ -269,6 +263,5 @@
 .fn19-result-how { color: #d6d6d6; }
 .fn19-t-win { color: #3ccf6e; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
 @media (max-width: 768px) {
-  .fn19-img.is-winner::after { top: 8px; padding: 4px 9px; font-size: 9px; letter-spacing: 1.4px; }
   .fn19-result { padding: 9px 8px; font-size: 9px; letter-spacing: .8px; gap: 3px 10px; }
 }
