@@ -37,13 +37,13 @@ begin
   for r in
     select * from (values
       ('gaganpal singh dua', 'mehdi saremi',                 'mehdi saremi',        'TKO',                1,  44, null),
-      ('shoaib khan',        'ibrokhim shoimov',             'shoaib khan',         'RNC',                1,  69, 'Submission (rear-naked choke)'),
+      ('shoaib khan',        'ibrokhim shoimov',             'shoaib khan',         'SUBMISSION',         1,  69, 'Submission (rear-naked choke)'),
       ('bishal sahu',        'kishor begur kumar',           'bishal sahu',         'DECISION_SPLIT',     3,  300, null),
       ('raj singh baghel',   'dzhavkharali nuraliev',        'raj singh baghel',    'SUBMISSION',         1,  199, 'Submission (heel hook)'),
       ('ashish rawat',       'safarov yoqubjon',             'safarov yoqubjon',    'DECISION_UNANIMOUS', 3,  300, null),
       ('nitesh binha',       'koshish shrestha',             'koshish shrestha',    'KO_HEAD',            2,  107, null),
       ('alena ignateva',     'queenie mae paguio',           'alena ignateva',      'DECISION_UNANIMOUS', 3,  300, null),
-      ('adnan deshmukh',     'pratik shetty',                'pratik shetty',       'RNC',                2,  143, 'Submission (rear-naked choke)'),
+      ('adnan deshmukh',     'pratik shetty',                'pratik shetty',       'SUBMISSION',         2,  143, 'Submission (rear-naked choke)'),
       ('sangramsingh godse', 'siddiqui altamash shahanawaz', 'sangramsingh godse',  'TKO',                2,  59,  null),
       ('kimson tony',        'sohail khan',                  'sohail khan',         'DECISION_UNANIMOUS', 3,  300, null),
       ('kapil gupta',        'shaheen commando',             'shaheen commando',    'TKO',                2,  300, null),

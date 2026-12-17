@@ -118,7 +118,7 @@
 }
 </script>
 </head>
-<body>
+<body data-event="wds-fight-night-19">
 
 <header class="site-header">
   <div class="container header-inner">
@@ -432,7 +432,12 @@
       </div>
 
       <div class="fn19-extra">
-        <h2>Full results</h2>
+        <h2 class="wds-card-title">Results</h2>
+        <div class="wds-card-list fn19-live-results" id="wds-fight-card" aria-live="polite">
+          <p class="wds-empty">Loading the results…</p>
+        </div>
+
+        <h2>Results summary</h2>
         <div class="fn19-table-wrap">
           <table class="fn19-table">
             <thead><tr><th>Bout</th><th>Weight class</th><th>Fighter (pro record)</th><th>Opponent (pro record)</th><th>Result</th></tr></thead>
@@ -475,7 +480,7 @@
           <h3>Who won the main event?</h3>
           <p>Mehdi Saremi (Iran) beat Gaganpal Singh Dua by TKO at 0:44 of round 1. In the co-main event, Shoaib Khan submitted Ibrokhim Shoimov with a rear-naked choke at 1:09 of round 1.</p>
           <h3>Where can I see the results?</h3>
-          <p>Every result is listed on this page, in the full results table above. Results from all WDS events are on the <a href="events.html">WDS Events page</a>.</p>
+          <p>Every result is listed on this page, in the results list and results summary above. Results from all WDS events are on the <a href="events.html">WDS Events page</a>.</p>
         </div>
       </div>
 
@@ -538,6 +543,11 @@
     });
   });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="../js/wds-config.js"></script>
+<script src="../js/wds-data.js"></script>
+<script src="../js/wds-static-urls.js"></script>
+<script src="../js/wds-live.js"></script>
 <script src="../js/wds-tickets-cta.js"></script>
 </body>
 </html>
