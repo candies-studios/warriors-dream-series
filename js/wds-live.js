@@ -355,9 +355,7 @@
     var soon = document.createElement('div');
     soon.className = 'wds-ue-soon';
     soon.innerHTML = '<p class="wds-ue-soon-title">Our next event is being locked in.</p>' +
-      '<p class="wds-ue-soon-text">Be the first to know the date. Join our WhatsApp updates and we’ll send it as soon as it’s confirmed.</p>' +
-      '<div class="wds-ue-soon-actions"><a class="btn" href="' + WHATSAPP + '" target="_blank" rel="noopener">Join WhatsApp</a>' +
-      '<a class="btn btn-dark-outline" href="' + BASE + 'pages/events.html">Browse past results</a></div>';
+      '<div class="wds-ue-soon-actions"><a class="btn btn-dark-outline" href="' + BASE + 'pages/events.html">Browse past events</a></div>';
     listEl.appendChild(soon);
     var intro = document.querySelector('.wds-ue-intro'); if (intro) intro.hidden = true;
   }
@@ -376,9 +374,7 @@
       var soon = document.createElement('section');
       soon.className = 'event-upcoming eu-live eu-soon';
       soon.innerHTML = '<div class="eu-panel eu-left"><h2>Upcoming</h2></div>' +
-        '<div class="eu-panel eu-right"><p class="eu-soon-text">No event is announced yet.</p>' +
-        '<p class="eu-soon-sub">We are locking in the next card. Join our WhatsApp updates to get the date first.</p>' +
-        '<a class="eu-cta eu-soon-cta" href="' + WHATSAPP + '" target="_blank" rel="noopener">Join WhatsApp</a></div>';
+        '<div class="eu-panel eu-right"><p class="eu-soon-text">No event is announced yet.</p></div>';
       frag.appendChild(soon);
     }
     list.forEach(function (ev) {
