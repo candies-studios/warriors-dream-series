@@ -296,3 +296,10 @@
   .fn19-table td:nth-child(4)::before { content: "Opponent"; }
   .fn19-table td:nth-child(5)::before { content: "Result"; }
 }
+
+/* "In the news" list */
+.fn19-news { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--fn-line); }
+.fn19-news li { border-bottom: 1px solid var(--fn-line); }
+.fn19-news a { display: block; padding: 12px 0; text-decoration: none !important; color: #d6d6d6 !important; line-height: 1.45; }
+.fn19-news a strong { color: #fff; }
+.fn19-news a:hover, .fn19-news a:hover strong { color: var(--fn-accent) !important; }
