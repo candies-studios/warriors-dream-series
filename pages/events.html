@@ -282,7 +282,7 @@ body .events-hero {
   <div class="hero-overlay"></div>
   <div class="container hero-inner">
     <h1 class="hero-h1-long">MMA Events in India</h1>
-    <p class="events-hero-sub">WDS Fight Nights &amp; Rising Star events in Mumbai, Navi Mumbai and Pune: fight cards and official results</p>
+    <p class="events-hero-sub">Every Warriors Dream Series event in one place. See what is coming up and check results from past cards.</p>
   </div>
 </section>
 
@@ -322,14 +322,21 @@ body .events-hero {
     <h2>Upcoming</h2>
   </div>
   <div class="eu-panel eu-right">
-    <p class="eu-soon-text">Coming Soon</p>
+    <p class="eu-soon-text">No event is announced yet.</p>
+    <p class="eu-soon-sub">We are locking in the next card. Join our WhatsApp updates to get the date first.</p>
+    <a class="eu-cta eu-soon-cta" href="https://chat.whatsapp.com/F9RTQZnkuSt49lgWaZDePI?mode=gi_t" target="_blank" rel="noopener">Join WhatsApp</a>
   </div>
 </section><!--/PRE:events-bands-->
 <!--PRE:events-grid--><section class="season-section" style="background-image: url('../assets/images/footer-fight.jpg');">
   <div class="season-overlay"></div>
   <div class="container season-inner">
     <h2 class="season-title">Past Events</h2>
-    <div class="ev-grid"><article class="ev-card" data-wds-event="wds-fight-night-19">
+    <div class="event-filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="championship">Fight Night (professional)</button>
+      <button data-filter="rising-star">Rising Star (amateur and new fighters)</button>
+    </div>
+    <div class="ev-grid"><article class="ev-card" data-category="championship" data-wds-event="wds-fight-night-19">
         <div class="ev-poster">
           <img src="../assets/images/og/wds-fight-night-19-og.jpg" alt="WDS Fight Night 19" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -337,11 +344,12 @@ body .events-hero {
         <div class="ev-body">
           <span class="ev-tag">Championship Series</span>
           <h3 class="ev-title">WDS Fight Night 19</h3>
+          <p class="ev-recap">Iran’s Mehdi Saremi won the main event by first-round TKO over Gaganpal Singh Dua. A card with two women’s bouts, one in K1 and one in MMA, and fighters from six countries.</p>
           <p class="ev-meta ev-venue"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>CIDCO Exhibition &amp; Convention Centre, Vashi, Navi Mumbai</span></p>
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>12th December, 2026</span></p>
           <a class="ev-btn" href="../pages/wds-fight-night-19.html">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-rising-star-8">
+      </article><article class="ev-card" data-category="rising-star" data-wds-event="wds-rising-star-8">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 8" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -353,7 +361,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>24th - 25th October, 2026</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-8/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-fight-night-18">
+      </article><article class="ev-card" data-category="championship" data-wds-event="wds-fight-night-18">
         <div class="ev-poster">
           <img src="../assets/images/fight-night-18-banner.jpg" alt="WDS Fight Night 18" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -361,11 +369,12 @@ body .events-hero {
         <div class="ev-body">
           <span class="ev-tag">Championship Series</span>
           <h3 class="ev-title">WDS Fight Night 18</h3>
+          <p class="ev-recap">Jeko Laishram beat Kimbert Alintozon by unanimous decision in the main event, on a night of India vs Philippines and India vs Russia fights.</p>
           <p class="ev-meta ev-venue"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>Cidco Exhibition &amp; Convention Centre, Vashi, Navi Mumbai</span></p>
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>29th August, 2026</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-18/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-rising-star-7">
+      </article><article class="ev-card" data-category="rising-star" data-wds-event="wds-rising-star-7">
         <div class="ev-poster">
           <img src="../assets/images/wds-rising-star-7.jpg" alt="WDS Rising Star 7" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -377,7 +386,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>25th - 26th July, 2026</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-7/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-fight-night-17">
+      </article><article class="ev-card" data-category="championship" data-wds-event="wds-fight-night-17">
         <div class="ev-poster">
           <img src="../assets/images/wds-fight-night-17.jpg" alt="WDS Fight Night 17" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -389,7 +398,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>6th June, 2026</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-17/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-rising-star-6">
+      </article><article class="ev-card" data-category="rising-star" data-wds-event="wds-rising-star-6">
         <div class="ev-poster">
           <img src="../assets/images/wds-rising-star-4.jpg" alt="WDS Rising Star 6" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -401,7 +410,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>25th - 26th April, 2026</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-6/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card" data-wds-event="wds-fight-night-16">
+      </article><article class="ev-card" data-category="championship" data-wds-event="wds-fight-night-16">
         <div class="ev-poster">
           <img src="../assets/images/WDS-16-website-banner.jpg" alt="WDS Fight Night 16" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -413,7 +422,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>28th March, 2026</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-16/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-rising-star-5">
+      </article><article class="ev-card wds-hidden" data-category="rising-star" data-wds-event="wds-rising-star-5">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 5" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -425,7 +434,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>21st December, 2025</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-5/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-14">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-14">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 14" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -437,7 +446,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>9th November, 2025</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-14/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-rising-star-4">
+      </article><article class="ev-card wds-hidden" data-category="rising-star" data-wds-event="wds-rising-star-4">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 4" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -449,7 +458,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>18th - 19th September, 2025</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-4/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-13">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-13">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 13" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -461,7 +470,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>27th July, 2025</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-13/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-rising-star-3">
+      </article><article class="ev-card wds-hidden" data-category="rising-star" data-wds-event="wds-rising-star-3">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 3" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -473,7 +482,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>22nd June, 2025</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-3/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-12">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-12">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 12" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -485,7 +494,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>4th May, 2025</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-12/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-rising-star-2">
+      </article><article class="ev-card wds-hidden" data-category="rising-star" data-wds-event="wds-rising-star-2">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 2" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -497,7 +506,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>30th March, 2025</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-2/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-11">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-11">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 11" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -509,7 +518,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>2nd March, 2025</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-11/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-10">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-10">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 10" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -521,7 +530,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>19th January, 2025</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-10/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-rising-star-1">
+      </article><article class="ev-card wds-hidden" data-category="rising-star" data-wds-event="wds-rising-star-1">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Rising Star 1" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -533,7 +542,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>1st December, 2024</span></p>
           <a class="ev-btn" href="../events/wds-rising-star-1/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-9">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-9">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 9" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -545,7 +554,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>1st September, 2024</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-9/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-8">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-8">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 8" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -557,7 +566,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>25th - 26th May, 2024</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-8/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-7">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-7">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 7" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -569,7 +578,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>11th February, 2024</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-7/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-6">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-6">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 6" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -581,7 +590,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>28th October, 2023</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-6/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-5">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-5">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 5" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -593,7 +602,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>30th July, 2023</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-5/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-4">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-4">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 4" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -605,7 +614,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>25th - 26th March, 2023</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-4/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-2">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-2">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 2" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -617,7 +626,7 @@ body .events-hero {
           <p class="ev-meta ev-date"><svg class="ev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v10h14V10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path></svg><span>23rd July, 2022</span></p>
           <a class="ev-btn" href="../events/wds-fight-night-2/">View Results <svg class="ev-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 10v4h2v-4H7zm4-6v10h2V7h-2zm4 4v6h2v-6h-2z"></path></svg></a>
         </div>
-      </article><article class="ev-card wds-hidden" data-wds-event="wds-fight-night-1">
+      </article><article class="ev-card wds-hidden" data-category="championship" data-wds-event="wds-fight-night-1">
         <div class="ev-poster">
           <img src="../assets/images/footer-fight.jpg" alt="WDS Fight Night 1" loading="lazy">
           <span class="ev-status">Event Ended</span>
@@ -632,6 +641,27 @@ body .events-hero {
       </article></div><div class="wds-more"><button type="button" class="wds-more-btn" aria-expanded="false">Show More (18)</button></div>
   </div>
 </section><!--/PRE:events-grid-->
+
+<section class="section home-intro events-info" aria-labelledby="events-follow-title">
+  <div class="container home-intro-inner">
+    <h2 class="hi-sub" id="events-follow-title">How to follow a WDS event</h2>
+    <ol class="hi-steps">
+      <li>Pick an event and check the date, venue and fight card on its page.</li>
+      <li>Join our <a href="https://chat.whatsapp.com/F9RTQZnkuSt49lgWaZDePI?mode=gi_t" target="_blank" rel="noopener">WhatsApp updates</a> so you never miss an announcement.</li>
+      <li>After the final bout, results are posted here, with every winner, method and round.</li>
+    </ol>
+
+    <h2 class="hi-sub">FAQs</h2>
+    <h3>Where are WDS events held?</h3>
+    <p>Mostly in Navi Mumbai, with cards also in Mumbai and Pune. The venue is listed on every event page.</p>
+    <h3>What is the difference between Fight Night and Rising Star?</h3>
+    <p>Fight Night is our professional series. Rising Star is where amateur and new fighters get their first experience.</p>
+    <h3>Where can I see results from past events?</h3>
+    <p>Open any past event to see every bout, winner, method and round, and click a fighter to see their full WDS record. You can also browse all <a href="../fighters/">MMA fighters in India</a> who have fought for WDS.</p>
+    <h3>How do I hear about the next event first?</h3>
+    <p>Join our <a href="https://chat.whatsapp.com/F9RTQZnkuSt49lgWaZDePI?mode=gi_t" target="_blank" rel="noopener">WhatsApp updates</a> or follow us on <a href="https://www.instagram.com/warriors_dream_series/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/people/Warriors-Dream-Series/61588120785459/" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.youtube.com/@WarriorsDreamSeries" target="_blank" rel="noopener">YouTube</a>.</p>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-content">

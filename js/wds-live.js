@@ -66,6 +66,12 @@
   function hasCard(ev, counts) { return (counts[ev.id] || 0) > 0 || !!cardPage(ev); }
 
   // ---------------------------------------------------------------- cards
+  var WHATSAPP = 'https://chat.whatsapp.com/F9RTQZnkuSt49lgWaZDePI?mode=gi_t';
+  // One-line recaps shown on past event cards (add a line here after each event).
+  var RECAPS = {
+    'wds-fight-night-19': 'Iran’s Mehdi Saremi won the main event by first-round TKO over Gaganpal Singh Dua. A card with two women’s bouts, one in K1 and one in MMA, and fighters from six countries.',
+    'wds-fight-night-18': 'Jeko Laishram beat Kimbert Alintozon by unanimous decision in the main event, on a night of India vs Philippines and India vs Russia fights.'
+  };
   function fillCard(card, ev, counts) {
     var img = card.querySelector('.ev-poster img');
     if (img) { img.src = asset(ev.poster_url); img.alt = ev.title; }
@@ -93,7 +99,17 @@
     var template = grid.__wdsTemplate || (grid.__wdsTemplate = grid.querySelector('.ev-card'));
     if (!template || !list.length) return;
     var frag = document.createDocumentFragment();
-    list.forEach(function (ev) { frag.appendChild(fillCard(template.cloneNode(true), ev, counts)); });
+    // Recaps on the Events page only (the Home page has its own "Latest result" band).
+    var withRecaps = !!grid.closest('.season-section');
+    list.forEach(function (ev) {
+      var card = fillCard(template.cloneNode(true), ev, counts);
+      var recap = card.querySelector('.ev-recap');
+      if (withRecaps && RECAPS[ev.slug] && ev.status === 'completed') {
+        if (!recap) { recap = document.createElement('p'); recap.className = 'ev-recap'; var t = card.querySelector('.ev-title'); if (t) t.parentNode.insertBefore(recap, t.nextSibling); }
+        if (recap) recap.textContent = RECAPS[ev.slug];
+      } else if (recap) recap.remove();
+      frag.appendChild(card);
+    });
     grid.innerHTML = '';
     grid.appendChild(frag);
     // Re-apply the active category filter (Home page).
@@ -338,7 +354,10 @@
     if (template) { var t = template.cloneNode(true); t.hidden = true; listEl.appendChild(t); }
     var soon = document.createElement('div');
     soon.className = 'wds-ue-soon';
-    soon.innerHTML = '<p>Coming Soon</p>';
+    soon.innerHTML = '<p class="wds-ue-soon-title">Our next event is being locked in.</p>' +
+      '<p class="wds-ue-soon-text">Be the first to know the date. Join our WhatsApp updates and we’ll send it as soon as it’s confirmed.</p>' +
+      '<div class="wds-ue-soon-actions"><a class="btn" href="' + WHATSAPP + '" target="_blank" rel="noopener">Join WhatsApp</a>' +
+      '<a class="btn btn-dark-outline" href="' + BASE + 'pages/events.html">Browse past results</a></div>';
     listEl.appendChild(soon);
     var intro = document.querySelector('.wds-ue-intro'); if (intro) intro.hidden = true;
   }
@@ -357,7 +376,9 @@
       var soon = document.createElement('section');
       soon.className = 'event-upcoming eu-live eu-soon';
       soon.innerHTML = '<div class="eu-panel eu-left"><h2>Upcoming</h2></div>' +
-        '<div class="eu-panel eu-right"><p class="eu-soon-text">Coming Soon</p></div>';
+        '<div class="eu-panel eu-right"><p class="eu-soon-text">No event is announced yet.</p>' +
+        '<p class="eu-soon-sub">We are locking in the next card. Join our WhatsApp updates to get the date first.</p>' +
+        '<a class="eu-cta eu-soon-cta" href="' + WHATSAPP + '" target="_blank" rel="noopener">Join WhatsApp</a></div>';
       frag.appendChild(soon);
     }
     list.forEach(function (ev) {

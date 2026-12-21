@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.display =
           filter === 'all' || card.dataset.category === filter ? '' : 'none';
       });
+      // Events page: while a filter is on, show every matching card (no "Show More").
+      document.querySelectorAll('.ev-grid').forEach((grid) => grid.classList.toggle('is-filtered', filter !== 'all'));
     });
   });
 
@@ -92,16 +94,21 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(tick, 30000);
   });
 
-  // Contact form: placeholder handler (no backend wired up yet)
+  // Contact form: opens the visitor's email app with the message filled in,
+  // addressed to media enquiries or fighter support depending on the topic.
   const form = document.querySelector('.contact-form');
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const v = (n) => ((form.elements[n] && form.elements[n].value) || '').trim();
+      const topic = v('topic') || 'Other';
+      const to = topic === 'Media' ? 'sushil@warriorsdreamseries.com' : 'support@warriorsdreamseries.com';
+      const subject = 'WDS website: ' + topic + ' (' + v('name') + ')';
+      const body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + (v('phone') ? '\nPhone: ' + v('phone') : '') +
+        '\nContacting about: ' + topic + '\n\n' + v('message');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       const note = form.querySelector('.form-note');
-      if (note) {
-        note.textContent =
-          'This form is not yet connected to an email service — see the README for how to wire it up.';
-      }
+      if (note) note.textContent = 'Your email app should open with your message ready to send. If it does not, write to ' + to + '.';
     });
   }
   // Warrior Community popup (header button on every page)
