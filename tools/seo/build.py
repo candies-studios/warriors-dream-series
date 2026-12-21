@@ -395,12 +395,12 @@ def fighters_index(D):
     body = '''<section class="page-hero events-hero" style="background-image: url('../assets/images/footer-fight.jpg');">
   <div class="hero-overlay"></div>
   <div class="container hero-inner">
-    <h1>WDS Fighters</h1>
+    <h1 class="hero-h1-long">MMA Fighters in India</h1>
   </div>
 </section>
 <section class="fx-section">
   <div class="container">
-    <p class="fx-lead">Every athlete who has fought on a Warriors Dream Series card: %d fighters, with their records and full fight history.</p>
+    <p class="fx-lead">Every athlete who has fought on a Warriors Dream Series card: %d Indian and international MMA fighters, each with their record, weight class, results and full fight history. See who is on top in the <a href="../pages/rankings.html" style="color:#fff">MMA rankings</a>.</p>
     <nav class="fx-letters" aria-label="Jump to letter">%s</nav>
     %s
   </div>
@@ -426,8 +426,8 @@ def fighters_index(D):
     s = re.sub(r'<script src="https://cdn\.jsdelivr[^>]*></script>\n', '', s)
     s = re.sub(r'<script src="\.\./js/(?!main\.js)[^"]*"></script>\n', '', s)
     s = s.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + STATIC_FILES_NOTE + '\n', 1)
-    desc = 'All %d MMA fighters who have competed at Warriors Dream Series, A to Z, with records, results and fight history.' % len(D.static_fighters)
-    s = set_head(s, 'WDS MMA Fighters — Profiles & Records A–Z | Warriors Dream Series', desc, SITE + '/fighters/', OG_DEFAULT,
+    desc = 'Profiles of %d Indian and international MMA fighters who have fought at Warriors Dream Series: records, weight classes, results and fight history.' % len(D.static_fighters)
+    s = set_head(s, 'MMA Fighters in India | Indian MMA Fighter Profiles A–Z | WDS', desc, SITE + '/fighters/', OG_DEFAULT,
                  ld=[crumbs(('Home', '/'), ('Fighters', '/fighters/'))])
     write('fighters/index.html', s)
 
