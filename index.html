@@ -112,13 +112,10 @@
 <main>
   <section class="hero">
     <div class="hero-video-bg" aria-hidden="true">
-      <iframe
-        data-src="https://www.youtube.com/embed/F2Uu6WP3tu0?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=F2Uu6WP3tu0&amp;controls=0&amp;showinfo=0&amp;modestbranding=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3&amp;disablekb=1"
-        title="Warriors Dream Series hero video"
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/wds-hero-poster.jpg" disablepictureinpicture>
+        <source src="assets/video/wds-hero-540.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="assets/video/wds-hero-1080.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="container hero-content">
