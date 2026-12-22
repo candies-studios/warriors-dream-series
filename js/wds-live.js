@@ -103,9 +103,9 @@
     var withRecaps = !!grid.closest('.season-section');
     list.forEach(function (ev) {
       var card = fillCard(template.cloneNode(true), ev, counts);
-      var recap = card.querySelector('.ev-recap');
+      var recap = card.querySelector('.ev-card-recap');
       if (withRecaps && RECAPS[ev.slug] && ev.status === 'completed') {
-        if (!recap) { recap = document.createElement('p'); recap.className = 'ev-recap'; var t = card.querySelector('.ev-title'); if (t) t.parentNode.insertBefore(recap, t.nextSibling); }
+        if (!recap) { recap = document.createElement('p'); recap.className = 'ev-card-recap'; var t = card.querySelector('.ev-title'); if (t) t.parentNode.insertBefore(recap, t.nextSibling); }
         if (recap) recap.textContent = RECAPS[ev.slug];
       } else if (recap) recap.remove();
       frag.appendChild(card);
@@ -439,8 +439,7 @@
       });
       renderGrid(grid, season, counts);
       if (pastOnly) showMore(grid, 6);
-      var title = document.querySelector('.season-title');
-      if (title && /\d{4}/.test(title.textContent)) title.textContent = title.textContent.replace(/\d{4}/, String(year));
+      // The season heading's year is set in the page itself (e.g. "WDS 2027 Season Schedule").
     }
   }
 

@@ -2216,7 +2216,7 @@ body.community-open { overflow: hidden; }
 .events-info { padding-top: clamp(48px, 6vw, 80px); }
 
 /* Event cards: one-line recap; Events page filters */
-.ev-recap { margin: 2px 0 14px; color: #bdbdbd; font-size: .92rem; line-height: 1.5; }
+.ev-card-recap { margin: 2px 0 14px; color: #bdbdbd; font-size: .92rem; line-height: 1.5; }
 .ev-grid.is-filtered .ev-card.wds-hidden { display: flex; }
 .ev-grid.is-filtered ~ .wds-more { display: none; }
 .season-section .event-filters { justify-content: center; margin: 0 0 28px; }

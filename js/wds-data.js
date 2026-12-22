@@ -65,7 +65,7 @@
     return [ev.venue, ev.city].filter(Boolean).join(', ') || null;
   }
 
-  var SERIES = { 'championship': 'Championship Series', 'rising-star': 'Rising Star Series', other: 'WDS' };
+  var SERIES = { 'championship': 'Professional', 'rising-star': 'Amateur', other: 'WDS' };
   var STATUS = { draft: 'Draft', announced: 'Upcoming', scheduled: 'Upcoming', live: 'Live Now', completed: 'Event Ended', cancelled: 'Cancelled' };
 
   var RESULT_LABEL = {
@@ -205,7 +205,8 @@
     dateText: function (ev) { var d = dateParts(ev); return d.sub ? d.value + ' ' + d.sub : d.value; },
     formatVenue: formatVenue,
     describeResult: describeResult,
-    seriesLabel: function (s, ev) { return (ev && ev.series_label) || SERIES[s] || SERIES.other; },
+    // Fight Night / Rising Star cards always show Professional / Amateur.
+    seriesLabel: function (s, ev) { return (s === 'championship' || s === 'rising-star') ? SERIES[s] : ((ev && ev.series_label) || SERIES.other); },
     statusLabel: function (s) { return STATUS[s] || s; },
   };
 })();
