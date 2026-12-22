@@ -460,7 +460,7 @@
       if (!staticSlug) document.title = ev.title + ' — Warriors Dream Series';
       setText(document.querySelector('.page-hero h1'), ev.title);
       var hero = document.querySelector('.page-hero');
-      if (hero && ev.poster_url) hero.style.backgroundImage = "url('" + asset(ev.poster_url) + "')";
+      if (hero && ev.poster_url && !/-thumb\./.test(ev.poster_url)) hero.style.backgroundImage = "url('" + asset(ev.poster_url) + "')";
       return Promise.all([W.card(ev.id), W.boutPoints(ev.id).catch(function () { return []; })]).then(function (r) {
         var bouts = r[0];
         var points = {};
