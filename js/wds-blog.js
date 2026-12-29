@@ -9,6 +9,17 @@
 (function () {
   var POSTS = [
     {
+      slug: 'wds-fight-night-19-recap',
+      url: 'wds-fight-night-19-recap.html',   // full post is its own page (pages/wds-fight-night-19-recap.html)
+      title: 'Warriors Dream Series Closes the Year with Fight Night 19 in Navi Mumbai',
+      date: '2026-12-29',
+      category: 'Results',
+      author: 'WDS Team',
+      cover: '../assets/images/blog/fight-night-19/mehdi-saremi-vs-gaganpal-singh-dua.jpg',
+      excerpt: 'Mehdi Saremi stops Gaganpal Singh Dua in 44 seconds, Shoaib Khan submits Ibrokhim Shoimov, and every highlight from WDS Fight Night 19.',
+      body: ''
+    },
+    {
       slug: 'fight-night-19-fight-card',
       title: 'WDS Fight Night 19: The Fight Card',
       date: '2026-11-06',
@@ -100,7 +111,7 @@
   function sorted() {
     return POSTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
-  function postUrl(p) { return 'blog-post.html?p=' + encodeURIComponent(p.slug); }
+  function postUrl(p) { return p.url || ('blog-post.html?p=' + encodeURIComponent(p.slug)); }
 
   function card(p) {
     return '<article class="blog-card">' +
@@ -144,6 +155,7 @@
     var slug = new URLSearchParams(location.search).get('p');
     var posts = sorted();
     var p = posts.filter(function (x) { return x.slug === slug; })[0];
+    if (p && p.url) { location.replace(p.url); return; }
     if (!p) {
       box.innerHTML = '<p class="blog-empty">This post could not be found.</p><p class="blog-cta"><a class="blog-btn" href="blog.html">Back to the blog</a></p>';
       return;

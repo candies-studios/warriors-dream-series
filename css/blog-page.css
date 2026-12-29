@@ -216,3 +216,34 @@
   .page-blog .blog-card-title { font-size: 26px; }
   .page-blog .blog-article-body { font-size: 17px; }
 }
+
+/* Static blog posts: section sub-heads and photos */
+.page-blog .blog-article-body h3 {
+  margin: 30px 0 12px;
+  color: #fff;
+  font-family: "Teko", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.page-blog .blog-article-hero,
+.page-blog .blog-article-body figure { margin: 0 0 28px; }
+.page-blog .blog-article-hero { margin-bottom: 34px; }
+.page-blog .blog-article-hero img,
+.page-blog .blog-article-body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #111;
+  border-bottom: 4px solid var(--wds-red);
+}
+.page-blog .blog-article-body figure.portrait img { max-width: 520px; margin: 0 auto; }
+.page-blog .blog-article-body figcaption {
+  margin-top: 10px;
+  color: #8f8f8f;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
